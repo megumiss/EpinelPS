@@ -1,0 +1,83 @@
+name: Publish Windows x64 ZIP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build Windows x64 ZIP
+        shell: pwsh
+        run: ./.github/scripts/New-WindowsPackage.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: epinelps-windows-x64-zip
+          path: artifacts/windows-release/epinelps-windows-x64.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    concurrency:
+      group: epinelps-windows-publish-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: epinelps-windows-x64-zip
+      - name: Publish dated ZIP to GitHub Releases
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          function Invoke-Gh {
+              & gh @args
+              if ($LASTEXITCODE -ne 0) { throw "gh $($args[0]) $($args[1]) failed (exit $LASTEXITCODE)." }
+          }
+
+          # Use the run's original date so a retry does not get a second version.
+          $repoApi = "repos/$env:GITHUB_REPOSITORY"
+          $createdAt = Invoke-Gh api "$repoApi/actions/runs/$env:GITHUB_RUN_ID" --jq '.created_at'
+          $time = [DateTimeOffset]::Parse($createdAt, [Globalization.CultureInfo]::InvariantCulture)
+          $date = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId($time, 'Asia/Hong_Kong').ToString('yyyy.MM.dd', [Globalization.CultureInfo]::InvariantCulture)
+          $tag = "v$date.$env:GITHUB_RUN_NUMBER"
+          $zip = 'epinelps-windows-x64.zip'
+          $commitUrl = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/commit/$env:GITHUB_SHA"
+
+          $json = gh release view "$tag" --json isDraft,assets 2>$null
+          if ($LASTEXITCODE -eq 0) {
+              $existing = $json | ConvertFrom-Json
+              $tagSha = Invoke-Gh api "$repoApi/git/ref/tags/$tag" --jq '.object.sha'
+              if ($existing.isDraft -or $tagSha -cne $env:GITHUB_SHA -or $zip -cnotin $existing.assets.name) {
+                  throw "Release $tag already exists but does not match this build."
+              }
+              Write-Host "Release $tag has already been published for this commit."
+          } else {
+              $tip = Invoke-Gh api "$repoApi/git/ref/heads/main" --jq '.object.sha'
+              $latest = if ($tip -ceq $env:GITHUB_SHA) { '--latest=true' } else { '--latest=false' }
+              Invoke-Gh release create "$tag" "$zip" --target "$env:GITHUB_SHA" `
+                  --title "EpinelPS $tag (Windows x64)" --notes "Built from main: $commitUrl" "$latest"
+          }
+
+          $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/releases/download/$tag/$zip"
+          "Windows x64 ZIP: $url" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
