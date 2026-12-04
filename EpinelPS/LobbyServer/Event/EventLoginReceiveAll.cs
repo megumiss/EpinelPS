@@ -16,7 +16,7 @@ public class EventLoginReceiveAll : LobbyMessage
         if (req.EventId == ComebackEvent.Id)
         {
             var claim = ComebackEvent.Claim(user);
-            await WriteDataAsync(new ResObtainAllLoginEventReward { Reward = claim.Reward, Day = claim.LastDay });
+            await WriteDataAsync(new ResObtainAllLoginEventReward { Reward = claim.Reward });
             return;
         }
 
