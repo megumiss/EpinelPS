@@ -417,7 +417,7 @@ public class NetUtils
         return result;
     }
 
-    public static NetRewardData UseLootBox(User user, int boxId, int count)
+    public static NetRewardData UseLootBox(User user, int boxId, int count, bool save = true)
     {
         ItemConsumeRecord? cItem = GameData.Instance.ConsumableItems.Where(x => x.Value.Id == boxId).FirstOrDefault().Value ?? throw new Exception("cannot find box Id " + boxId);
 
@@ -443,9 +443,9 @@ public class NetUtils
             if (winningRecord.RewardType == RewardType.Currency)
                 RewardUtils.AddSingleCurrencyObject(user, ref ret, (CurrencyType)winningRecord.RewardId, winningRecord.RewardValueMin);
             else
-                RewardUtils.AddSingleObject(user, ref ret, winningRecord.RewardId, winningRecord.RewardType, winningRecord.RewardValueMin);
+                RewardUtils.AddSingleObject(user, ref ret, winningRecord.RewardId, winningRecord.RewardType, winningRecord.RewardValueMin, save);
         }
-        JsonDb.Save();
+        if (save) JsonDb.Save();
 
         return ret;
     }

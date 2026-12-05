@@ -11,7 +11,8 @@ public class RewardUtils
         RewardRecord rewardData = GameData.Instance.GetRewardTableEntry(rewardId) ?? throw new Exception($"unknown reward Id {rewardId}");
         return RegisterRewardsForUser(user, rewardData);
     }
-    public static NetRewardData RegisterRewardsForUser(User user, RewardRecord rewardData)
+    public static NetRewardData RegisterRewardsForUser(User user, RewardRecord rewardData,
+        bool rollPercentages = false, bool saveLootBoxRewards = true)
     {
         NetRewardData ret = new()
         {
@@ -71,12 +72,18 @@ public class RewardUtils
         {
             if (item.RewardType != RewardType.None)
             {
-                if (item.RewardPercent != 1000000)
+                if (rollPercentages)
+                {
+                    // RewardPercent is expressed in millionths.
+                    if (item.RewardPercent < 1_000_000 && Random.Shared.Next(1_000_000) >= item.RewardPercent)
+                        continue;
+                }
+                else if (item.RewardPercent != 1_000_000)
                 {
                     Logging.WriteLine("WARNING: ignoring percent: " + item.RewardPercent / 10000.0 + ", item will be added anyways", LogType.Warning);
                 }
 
-                AddSingleObject(user, ref ret, item.RewardId, item.RewardType, item.RewardValue);
+                AddSingleObject(user, ref ret, item.RewardId, item.RewardType, item.RewardValue, saveLootBoxRewards);
             }
         }
 
@@ -206,7 +213,8 @@ public class RewardUtils
     /// <param name="rewardType"></param>
     /// <param name="rewardCount"></param>
     /// <exception cref="Exception"></exception>
-    public static void AddSingleObject(User user, ref NetRewardData ret, int rewardId, RewardType rewardType, int rewardCount)
+    public static void AddSingleObject(User user, ref NetRewardData ret, int rewardId, RewardType rewardType, int rewardCount,
+        bool saveLootBoxRewards = true)
     {
         if (rewardType == RewardType.None) return;
         Logging.WriteLine($"[DEBUG]��������{rewardType}", LogType.Info);
@@ -218,8 +226,11 @@ public class RewardUtils
         {
 
             int corpId = 0; // Default to 0 (None)
+            bool hasEquipmentRewardType = rewardType.ToString().StartsWith("Equipment");
+            // Some interception loot-box rows use the plain Item type for equipment.
+            bool isEquipment = hasEquipmentRewardType || GameData.Instance.ItemEquipTable.ContainsKey(rewardId);
 
-            if (rewardType.ToString().StartsWith("Equipment"))
+            if (hasEquipmentRewardType)
             {
                 var corpSetting = GameData.Instance.ItemEquipCorpSettingTable.Values.FirstOrDefault(x => x.Key == rewardType);
 
@@ -243,10 +254,11 @@ public class RewardUtils
 
 
 
-            // Check if user already has said item. If it is level 1, increase item count.
-            DbItemData? existingItem = user.Items.FirstOrDefault(x => x.ItemType == rewardId && x.Level == 0 && x.Corp == corpId);
+            DbItemData? existingItem = isEquipment
+                ? null
+                : user.Items.FirstOrDefault(x => x.ItemType == rewardId && x.Level == 0 && x.Corp == corpId);
 
-            if (existingItem != null && !rewardType.ToString().StartsWith("Equipment"))
+            if (existingItem != null)
             {
                 existingItem.Count += rewardCount;
 
@@ -267,7 +279,7 @@ public class RewardUtils
                     Corporation = existingItem.Corp
                 });
             }
-            else if (rewardType.ToString().StartsWith("Equipment"))
+            else if (isEquipment)
             {
 
                 Console.WriteLine($"[UseBundleBox] װ����Ʒ Id{rewardId} ��������װ����");
@@ -290,6 +302,7 @@ public class RewardUtils
                     ret.Item.Add(new NetItemData()
                     {
                         Count = 1,
+                        Isn = id,
                         Tid = rewardId,
                         Corporation = corpId
                     });
@@ -400,7 +413,7 @@ public class RewardUtils
 
             if (cItem.ItemSubType == ItemSubType.ItemRandomBoxList)
             {
-                NetRewardData reward = NetUtils.UseLootBox(user, rewardId, rewardCount);
+                NetRewardData reward = NetUtils.UseLootBox(user, rewardId, rewardCount, saveLootBoxRewards);
 
                 ret = NetUtils.MergeRewards([ret, reward], user);
             }

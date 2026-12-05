@@ -10,7 +10,7 @@ namespace EpinelPS.LobbyServer;
 
 public static class LobbyHandler
 {
-    public static readonly Dictionary<string, LobbyMessage> Handlers = [];
+    private static readonly Dictionary<string, Func<LobbyMessage>> Handlers = [];
     static LobbyHandler()
     {
         foreach (System.Type type in typeof(LobbyMessage).Assembly.GetTypes())
@@ -28,7 +28,8 @@ public static class LobbyHandler
                 object? instance = Activator.CreateInstance(type);
                 if (instance is LobbyMessage handler)
                 {
-                    Handlers.Add(attrib.Url, handler);
+                    // LobbyMessage holds the current HTTP context and user ID.
+                    Handlers.Add(attrib.Url, attrib.PerRequest ? () => (LobbyMessage)Activator.CreateInstance(type)! : () => handler);
                 }
                 else
                 {
@@ -39,8 +40,6 @@ public static class LobbyHandler
     }
     public static async Task DispatchSingle(HttpContext ctx)
     {
-        LobbyMessage? handler = null;
-
         string fullPath = ctx.Request.Path.Value ?? throw new Exception();
         string path = fullPath.Replace("/v1", "");
 
@@ -69,15 +68,7 @@ public static class LobbyHandler
             }
         }
 
-        foreach (KeyValuePair<string, LobbyMessage> item in Handlers)
-        {
-            if (path == item.Key)
-            {
-                handler = item.Value;
-            }
-        }
-
-        if (handler == null)
+        if (!Handlers.TryGetValue(path, out var createHandler))
         {
             Logging.WriteLine($"[LobbyHandler] No handler for: {path}", LogType.Error);
             //ctx.Response.StatusCode = 404;
@@ -89,8 +80,7 @@ public static class LobbyHandler
         }
         else
         {
-            await handler.HandleAsync(ctx);
-            return;
+            await createHandler().HandleAsync(ctx);
         }
     }
 

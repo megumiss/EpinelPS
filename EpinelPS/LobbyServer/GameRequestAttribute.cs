@@ -7,4 +7,5 @@
 public class GameRequestAttribute(string url) : Attribute
 {
     public string Url { get; set; } = url;
+    public bool PerRequest { get; set; }
 }

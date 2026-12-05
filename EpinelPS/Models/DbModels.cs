@@ -285,6 +285,7 @@ public class ResetableData
 }
 public class WeeklyResetableData
 {
+    public Dictionary<int, long> InterceptAnomalousBestDamage { get; set; } = [];
     public List<int> CompletedWeeklyMissions { get; set; } = [];
     public int WeeklyMissionPoints { get; set; }
 }
