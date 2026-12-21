@@ -19,6 +19,9 @@ public class GetHarmonyCube : LobbyMessage
         {
             if (GameData.Instance.ItemHarmonyCubeTable.TryGetValue(harmonyCube.ItemType, out ItemHarmonyCubeRecord? harmonyCubeData))
             {
+                if (harmonyCube.Level < 1)
+                    harmonyCube.Level = 1;
+
                 NetUserHarmonyCubeData netHarmonyCube = new()
                 {
                     Isn = harmonyCube.Isn,

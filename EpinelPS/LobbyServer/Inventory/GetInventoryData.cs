@@ -16,6 +16,9 @@ public class GetInventoryData : LobbyMessage
             ItemSubType itemSubType = GameData.Instance.GetItemSubType(item.ItemType);
             if (itemSubType == ItemSubType.HarmonyCube)
             {
+                if (item.Level < 1)
+                    item.Level = 1;
+
                 NetUserHarmonyCubeData harmonyCubeData = new()
                 {
                     Tid = item.ItemType,
