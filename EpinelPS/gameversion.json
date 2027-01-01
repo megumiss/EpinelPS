@@ -3,21 +3,21 @@
     "error_code": 0,
     "error_message": "success"
   },
-    "version_info": {
+  "version_info": {
     "game_id": "16601",
     "branch_id": "1",
-    "version_id": "0.0.0.75",
-    "version_name": "NIKKE.PC_Offcial_GL_154.8.6",
+    "version_id": "0.0.0.76",
+    "version_name": "NIKKE.PC_Offcial_GL_155.6.11",
     "version_status": 7,
     "service_status": 0,
-    "build_id": "3284",
-    "cos_repo_files": "[{\"cdn_root\":\"https://cloud.nikke-kr.com/PC/prod/rid.49-r.e7db5\",\"chunk_encrypt_flag\":0,\"manifest_files\":[{\"chunks\":[{\"chunk_index\":0,\"chunk_md5\":\"1cb311aafa6a9bac9a707130c644261f\",\"chunk_size\":1032,\"chunk_uncompress_md5\":\"1cb311aafa6a9bac9a707130c644261f\",\"chunk_uncompress_size\":1032}],\"file_url\":\"/manifestv2/49_5936474573926150508_0.manifest\",\"manifest_md5\":\"1cb311aafa6a9bac9a707130c644261f\",\"manifest_size\":1032}],\"manifest_flag\":13,\"manifest_id\":5936474573926150000,\"manifest_version\":2,\"patch_size\":24984038,\"repository_desc\":{\"zh_CN\":\"depend pkg repo\"},\"repository_id\":49,\"repository_name\":{\"en_US\":\"DependPkg\",\"zh_CN\":\"DependPkg\"},\"repository_size\":24984038,\"repository_type\":\"DependPkg\",\"repository_uncompress_size\":25267540},{\"cdn_root\":\"https://cloud.nikke-kr.com/PC/prod/rid.48-r.02587\",\"chunk_encrypt_flag\":0,\"chunk_method\":\"FastCDC\",\"manifest_files\":[{\"file_url\":\"/manifestv2/48_5938797191643541711_0.manifest\",\"manifest_md5\":\"7857d77f839caa8674315c07ac56ddc3\",\"manifest_size\":523704}],\"manifest_flag\":13,\"manifest_id\":5938797191643542000,\"manifest_version\":3,\"patch_size\":617576869,\"repository_desc\":{\"zh_CN\":\"game repo\"},\"repository_id\":48,\"repository_name\":{\"en_US\":\"Game\",\"zh_CN\":\"Game\"},\"repository_size\":617576869,\"repository_type\":\"Game\",\"repository_uncompress_size\":1150478160}]",
-    "cos_access_info": "[{\"repository_id\":49,\"repository_type\":\"DependPkg\",\"repository_name\":\"DependPkg\",\"repository_name_en\":\"DependPkg\",\"description\":\"depend pkg repo\",\"cos_list\":[{\"public_cdn_domain\":\"https://cloud.nikke-kr.com\"}],\"encrytion_key\":\"158f36bf7e611c945320c399294c4a6d\",\"encrytion_algorithm_id\":6,\"manifest_encrytion_key\":\"0f448b096bb4dc5b339debdce77c4572\",\"manifest_encrytion_algorithm_id\":6,\"game_id\":16601,\"manifest_id\":5938797191643541930},{\"repository_id\":48,\"repository_type\":\"Game\",\"repository_name\":\"Game\",\"repository_name_en\":\"Game\",\"description\":\"game repo\",\"cos_list\":[{\"public_cdn_domain\":\"https://cloud.nikke-kr.com\"}],\"encrytion_key\":\"158f36bf7e611c945320c399294c4a6d\",\"encrytion_algorithm_id\":6,\"manifest_encrytion_key\":\"0f448b096bb4dc5b339debdce77c4572\",\"manifest_encrytion_algorithm_id\":6,\"game_id\":16601,\"manifest_id\":5938797191643541932}]",
-    "key_file_info": "[{\"crc\":20621563,\"path\":\"NIKKE\\\\game\\\\nikke.exe\"}]",
+    "build_id": "3319",
+    "cos_repo_files": "[{\"cdn_root\":\"https://cloud.nikke-kr.com/PC/prod/rid.49-r.e7db5\",\"chunk_encrypt_flag\":0,\"manifest_files\":[{\"chunks\":[{\"chunk_index\":0,\"chunk_md5\":\"1cb311aafa6a9bac9a707130c644261f\",\"chunk_size\":1032,\"chunk_uncompress_md5\":\"1cb311aafa6a9bac9a707130c644261f\",\"chunk_uncompress_size\":1032}],\"file_url\":\"/manifestv2/49_5936474573926150508_0.manifest\",\"manifest_md5\":\"1cb311aafa6a9bac9a707130c644261f\",\"manifest_size\":1032}],\"manifest_flag\":13,\"manifest_id\":5936474573926150000,\"manifest_version\":2,\"patch_size\":24984038,\"repository_desc\":{\"zh_CN\":\"depend pkg repo\"},\"repository_id\":49,\"repository_name\":{\"en_US\":\"DependPkg\",\"zh_CN\":\"DependPkg\"},\"repository_size\":24984038,\"repository_type\":\"DependPkg\",\"repository_uncompress_size\":25267540},{\"cdn_root\":\"https://cloud.nikke-kr.com/PC/prod/rid.48-r.02587\",\"chunk_encrypt_flag\":0,\"chunk_method\":\"FastCDC\",\"manifest_files\":[{\"file_url\":\"/manifestv2/48_5938797191643547641_0.manifest\",\"manifest_md5\":\"02d8bfa19efa0ac9c1d5966372336c4a\",\"manifest_size\":562432}],\"manifest_flag\":13,\"manifest_id\":5938797191643548000,\"manifest_version\":3,\"patch_size\":151659847,\"repository_desc\":{\"zh_CN\":\"game repo\"},\"repository_id\":48,\"repository_name\":{\"en_US\":\"Game\",\"zh_CN\":\"Game\"},\"repository_size\":647386448,\"repository_type\":\"Game\",\"repository_uncompress_size\":1230722383}]",
+    "cos_access_info": "[{\"repository_id\":49,\"repository_type\":\"DependPkg\",\"repository_name\":\"DependPkg\",\"repository_name_en\":\"DependPkg\",\"description\":\"depend pkg repo\",\"cos_list\":[{\"public_cdn_domain\":\"https://cloud.nikke-kr.com\"}],\"encrytion_key\":\"158f36bf7e611c945320c399294c4a6d\",\"encrytion_algorithm_id\":6,\"manifest_encrytion_key\":\"0f448b096bb4dc5b339debdce77c4572\",\"manifest_encrytion_algorithm_id\":6,\"game_id\":16601,\"manifest_id\":5938797191643550209},{\"repository_id\":48,\"repository_type\":\"Game\",\"repository_name\":\"Game\",\"repository_name_en\":\"Game\",\"description\":\"game repo\",\"cos_list\":[{\"public_cdn_domain\":\"https://cloud.nikke-kr.com\"}],\"encrytion_key\":\"158f36bf7e611c945320c399294c4a6d\",\"encrytion_algorithm_id\":6,\"manifest_encrytion_key\":\"0f448b096bb4dc5b339debdce77c4572\",\"manifest_encrytion_algorithm_id\":6,\"game_id\":16601,\"manifest_id\":5938797191643550211}]",
+    "key_file_info": "[{\"crc\":973241214,\"path\":\"NIKKE\\\\game\\\\nikke.exe\"}]",
     "install_script": "{\"script_content\":{\"executable\":[]}}",
-    "installer_size": "642560907",
-    "installed_size": "1175745700",
-    "publish_time_in_unix": "1796266682",
+    "installer_size": "672370486",
+    "installed_size": "1255989923",
+    "publish_time_in_unix": "1798685829",
     "is_first_version_in_branch": "1",
     "version_description": "[{\"lang_code\":\"en\",\"text\":\"\"},{\"lang_code\":\"ja\",\"text\":\"\"},{\"lang_code\":\"ko\",\"text\":\"\"}]",
     "update_type": 0
@@ -26,24 +26,24 @@
   "launcher_version_info": {
     "game_id": "16701",
     "branch_id": "1",
-    "version_id": "0.0.6.858",
-    "version_name": "nikke_launcher_0.0.6.858",
+    "version_id": "0.0.6.935",
+    "version_name": "nikke_launcher_0.0.6.935",
     "version_status": 7,
     "service_status": 0,
-    "build_id": "3242",
-    "cos_repo_files": "[{\"cdn_root\":\"https://cloud.nikke-kr.com/PC/prod/rid.50-r.971a3\",\"chunk_encrypt_flag\":0,\"manifest_files\":[{\"chunks\":[{\"chunk_index\":0,\"chunk_md5\":\"5fdf0480602e3ece95160c2ebb39bd41\",\"chunk_size\":50744,\"chunk_uncompress_md5\":\"5fdf0480602e3ece95160c2ebb39bd41\",\"chunk_uncompress_size\":50744}],\"file_url\":\"/manifestv2/50_5938797191643535753_0.manifest\",\"manifest_md5\":\"5fdf0480602e3ece95160c2ebb39bd41\",\"manifest_size\":50744}],\"manifest_flag\":13,\"manifest_id\":5938797191643535000,\"manifest_version\":2,\"patch_size\":90272272,\"repository_desc\":{\"zh_CN\":\"game repo\"},\"repository_id\":50,\"repository_name\":{\"en_US\":\"Game\",\"zh_CN\":\"Game\"},\"repository_size\":156365675,\"repository_type\":\"Game\",\"repository_uncompress_size\":396579667}]",
-    "cos_access_info": "[{\"repository_id\":50,\"repository_type\":\"Game\",\"repository_name\":\"Game\",\"repository_name_en\":\"Game\",\"description\":\"game repo\",\"cos_list\":[{\"public_cdn_domain\":\"https://cloud.nikke-kr.com\"}],\"encrytion_key\":\"ab00cbd5b9e6f7c4759c12d489b34b61\",\"encrytion_algorithm_id\":10,\"manifest_encrytion_key\":\"f8c65f692a6a021a688507a6e441786a\",\"manifest_encrytion_algorithm_id\":6,\"game_id\":16701,\"manifest_id\":5938797191643535757}]",
-    "key_file_info": "[{\"crc\":783472802,\"path\":\"nikke_launcher.exe\"}]",
+    "build_id": "3322",
+    "cos_repo_files": "[{\"cdn_root\":\"https://cloud.nikke-kr.com/PC/prod/rid.50-r.971a3\",\"chunk_encrypt_flag\":0,\"manifest_files\":[{\"chunks\":[{\"chunk_index\":0,\"chunk_md5\":\"2f6dbdf824cb27048389631f831bca7e\",\"chunk_size\":59368,\"chunk_uncompress_md5\":\"2f6dbdf824cb27048389631f831bca7e\",\"chunk_uncompress_size\":59368}],\"file_url\":\"/manifestv2/50_5938797191643549063_0.manifest\",\"manifest_md5\":\"2f6dbdf824cb27048389631f831bca7e\",\"manifest_size\":59368}],\"manifest_flag\":13,\"manifest_id\":5938797191643549000,\"manifest_version\":2,\"patch_size\":13449785,\"repository_desc\":{\"zh_CN\":\"game repo\"},\"repository_id\":50,\"repository_name\":{\"en_US\":\"Game\",\"zh_CN\":\"Game\"},\"repository_size\":218549830,\"repository_type\":\"Game\",\"repository_uncompress_size\":591225167}]",
+    "cos_access_info": "[{\"repository_id\":50,\"repository_type\":\"Game\",\"repository_name\":\"Game\",\"repository_name_en\":\"Game\",\"description\":\"game repo\",\"cos_list\":[{\"public_cdn_domain\":\"https://cloud.nikke-kr.com\"}],\"encrytion_key\":\"ab00cbd5b9e6f7c4759c12d489b34b61\",\"encrytion_algorithm_id\":10,\"manifest_encrytion_key\":\"f8c65f692a6a021a688507a6e441786a\",\"manifest_encrytion_algorithm_id\":6,\"game_id\":16701,\"manifest_id\":5938797191643549066}]",
+    "key_file_info": "[{\"crc\":1540805405,\"path\":\"nikke_launcher.exe\"}]",
     "install_script": "{\"script_content\":{\"executable\":[]}}",
-    "installer_size": "156365675",
-    "installed_size": "396579667",
-    "publish_time_in_unix": "1794482664",
+    "installer_size": "218549830",
+    "installed_size": "591225167",
+    "publish_time_in_unix": "1798361475",
     "is_first_version_in_branch": "1",
     "version_description": "[{\"lang_code\":\"en\",\"text\":\"\"},{\"lang_code\":\"ja\",\"text\":\"\"},{\"lang_code\":\"id\",\"text\":\"\"},{\"lang_code\":\"th\",\"text\":\"\"},{\"lang_code\":\"pt\",\"text\":\"\"},{\"lang_code\":\"es\",\"text\":\"\"},{\"lang_code\":\"de\",\"text\":\"\"},{\"lang_code\":\"fr\",\"text\":\"\"},{\"lang_code\":\"zh-Hans\",\"text\":\"\"},{\"lang_code\":\"zh-Hant\",\"text\":\"\"}]",
     "update_type": 2
   },
   "ip_2_location": {
-    "ip": "1.1.1.1",
-    "country_code": "GR"
+    "ip": "103.151.172.89",
+    "country_code": "HK"
   }
 }
