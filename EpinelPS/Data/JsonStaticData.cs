@@ -1698,6 +1698,7 @@ public partial class DispatchRecord
 {
 	public int Id;
 	public DispatchType DispatchType;
+	public int DispatchSubGroup;
 	public int DispatchGroup;
 	public SelectType SelectType;
 	public int SelectOrder;
